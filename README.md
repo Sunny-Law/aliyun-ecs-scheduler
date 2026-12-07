@@ -141,6 +141,13 @@ export ALIBABA_CLOUD_ACCESS_KEY_SECRET="your-access-key-secret"
 .venv/bin/python aliyun-ecs-scheduler.py
 ```
 
+也可以通过 `-c` 或 `--config` 指定其他配置文件：
+
+```bash
+.venv/bin/python aliyun-ecs-scheduler.py -c ./config.prod.yaml
+.venv/bin/python aliyun-ecs-scheduler.py --config /path/to/config.yaml
+```
+
 程序会常驻运行。收到 `Ctrl+C` 或 `SIGTERM` 后会正常关闭调度器。
 
 ## 配置示例

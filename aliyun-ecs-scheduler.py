@@ -16,7 +16,9 @@ from ecs_scheduler.runner import run_scheduler
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="阿里云 ECS 定时启停调度器")
     parser.add_argument(
+        "-c",
         "--config",
+        dest="config",
         type=Path,
         default=Path(__file__).with_name("config.yaml"),
         help="配置文件路径（默认：项目目录下的 config.yaml）",
