@@ -1,0 +1,46 @@
+# 阿里云访问参数：通过环境变量注入，请勿在配置文件中填写真实值
+aliyun:
+  access_key_id: ${ALIBABA_CLOUD_ACCESS_KEY_ID}
+  access_key_secret: ${ALIBABA_CLOUD_ACCESS_KEY_SECRET}
+
+# 调度及日志时区，cron 表达式按此时区解释
+timezone: Asia/Shanghai
+
+# 日志配置
+logging:
+  level: info # debug / info / warn / error / critical
+  output: both # console / file / both
+  log_file: ./logs/app.log # 相对路径以 config.yaml 所在目录为基准
+  max_age: 30 # 日志保留天数
+
+# ECS 实例启停任务。以下地域、实例 ID 和任务名称均为示例，请替换为真实值。
+tasks:
+  # 上海地域示例：工作时段每分钟检查一次，实例被抢占停止后可尽快再次启动
+  - name: ecs-shanghai-example
+    enabled: true
+    region_id: cn-shanghai
+    instance_id: i-xxxxxxxxxxxxxxxxxxxx
+    start:
+      enabled: true # 是否启用启动任务
+      # 秒 分 时 日 月 周：8-22 点期间每分钟检查并尝试启动
+      cron: "0 * 8-22 * * *"
+    stop:
+      enabled: true # 是否启用停止任务
+      cron: "0 0 23 * * *" # 每天 23:00 停止
+      force: false # 是否强制停止，false 表示正常关机
+      mode: StopCharging # 停止后是否节省费用：StopCharging / KeepCharging
+
+  # 深圳地域示例：与上海任务使用不同的实例和地域
+  - name: ecs-shenzhen-example
+    enabled: true
+    region_id: cn-shenzhen
+    instance_id: i-yyyyyyyyyyyyyyyyyyyy
+    start:
+      enabled: true
+      # 秒 分 时 日 月 周：9-23 点期间每分钟检查并尝试启动
+      cron: "0 * 9-23 * * *"
+    stop:
+      enabled: true
+      cron: "0 0 0 * * *" # 每天 00:00 停止
+      force: false
+      mode: StopCharging

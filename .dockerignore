@@ -1,0 +1,10 @@
+.git
+.gitignore
+.venv
+.env
+.ruff_cache
+__pycache__
+*.py[cod]
+logs
+tests
+README.md
